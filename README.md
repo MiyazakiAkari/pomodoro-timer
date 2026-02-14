@@ -1,33 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ポモドーロタイマー
 
-## Getting Started
+Docker と Next.js を使用して構築されたポモドーロタイマーアプリケーションです。
 
-First, run the development server:
+## 機能
+
+- ⏱️ 25分の作業フェーズと5分の休憩フェーズ
+- ⏸️ 一時停止・再開機能
+- 🔄 リセット機能
+- ⏭️ フェーズスキップ機能
+- 📊 セッションカウント
+- 🎨 美しいUI（Tailwind CSS使用）
+
+## 要件
+
+- Docker
+- Docker Compose
+- または Node.js 20+
+
+## セットアップ
+
+### Dockerを使用する場合
+
+1. リポジトリをクローンします：
+
+```bash
+cd pomodoro-timer
+```
+
+2. Dockerコンテナをビルド・実行します：
+
+```bash
+docker-compose up --build
+```
+
+3. ブラウザで http://localhost:3000 を開きます
+
+### ローカル開発環境
+
+1. 依存関係をインストールします：
+
+```bash
+npm install
+```
+
+2. 開発サーバーを起動します：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. ブラウザで http://localhost:3000 を開きます
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## プロジェクト構造
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+pomodoro-timer/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
+│   ├── components/
+│   │   └── PomodoroTimer.tsx
+├── public/
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+└── README.md
+```
 
-## Learn More
+## 使用方法
 
-To learn more about Next.js, take a look at the following resources:
+1. **開始ボタン** - タイマーを開始します
+2. **一時停止ボタン** - タイマーを一時停止します
+3. **リセット** - タイマーをリセットして初期状態に戻します
+4. **スキップ** - 現在のフェーズをスキップして次のフェーズに進みます
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## カスタマイズ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+作業時間と休憩時間は、[src/components/PomodoroTimer.tsx](src/components/PomodoroTimer.tsx) で変更できます：
+
+```typescript
+const WORK_DURATION = 25 * 60; // 25分
+const BREAK_DURATION = 5 * 60; // 5分
+```
+
+## ビルド
+
+```bash
+npm run build
+```
+
+## デプロイ
+
+### Dockerを使用する場合
+
+```bash
+docker-compose build
+docker-compose up
+```
+
+アプリケーションは http://localhost:3000 でアクセス可能になります。
+
+## ライセンス
+
+MIT
 
 ## Deploy on Vercel
 
